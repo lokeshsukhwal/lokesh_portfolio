@@ -1,33 +1,7 @@
 import { motion } from "framer-motion";
-import { FaArrowRight, FaAws, FaCheck, FaGitAlt, FaMicrosoft } from "react-icons/fa";
-import {
-  SiAnsible, SiDocker, SiElasticsearch, SiGithubactions, SiGitlab, SiGnubash,
-  SiGooglecloud, SiGrafana, SiHelm, SiJenkins, SiKubernetes, SiLinux,
-  SiPrometheus, SiPython, SiTerraform, SiUbuntu,
-} from "react-icons/si";
+import { FaArrowRight, FaCheck } from "react-icons/fa";
 import { skillGroups, workflowSteps } from "./PortfolioSections";
-
-const brandIcons = {
-  AWS: { icon: FaAws, color: "#FF9900" },
-  Azure: { icon: FaMicrosoft, color: "#0078D4" },
-  "Google Cloud": { icon: SiGooglecloud, color: "#4285F4" },
-  Terraform: { icon: SiTerraform, color: "#844FBA" },
-  Ansible: { icon: SiAnsible, color: "#EE0000" },
-  Docker: { icon: SiDocker, color: "#2496ED" },
-  Kubernetes: { icon: SiKubernetes, color: "#326CE5" },
-  Helm: { icon: SiHelm, color: "#0F1689" },
-  "GitHub Actions": { icon: SiGithubactions, color: "#2088FF" },
-  Jenkins: { icon: SiJenkins, color: "#D24939" },
-  "GitLab CI": { icon: SiGitlab, color: "#FC6D26" },
-  Prometheus: { icon: SiPrometheus, color: "#E6522C" },
-  Grafana: { icon: SiGrafana, color: "#F46800" },
-  "ELK Stack": { icon: SiElasticsearch, color: "#FEC514" },
-  Linux: { icon: SiLinux, color: "#FCC624" },
-  Ubuntu: { icon: SiUbuntu, color: "#E95420" },
-  Bash: { icon: SiGnubash, color: "#4EAA25" },
-  Python: { icon: SiPython, color: "#3776AB" },
-  Git: { icon: FaGitAlt, color: "#F05032" },
-};
+import { brandIcons } from "./techIcons";
 
 function TechBadge({ name }) {
   const brand = brandIcons[name];

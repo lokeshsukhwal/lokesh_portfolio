@@ -4,6 +4,7 @@ import { FaArrowRight, FaBars, FaTimes } from "react-icons/fa";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
+  { name: "Journey", href: "#journey", id: "journey" },
   { name: "About", href: "#about", id: "about" },
   { name: "Skills", href: "#skills", id: "skills" },
   { name: "Experience", href: "#experience", id: "experience" },

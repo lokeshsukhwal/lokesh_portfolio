@@ -10,7 +10,8 @@ import FieldNotes from "./components/FieldNotes";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
-import InteractiveResume from "./components/InteractiveResume";
+import Hero3D from "./components/Hero3D";
+import SkillJourney from "./components/SkillJourney";
 const Playground = lazy(() => import('./components/Playground'));
 
 function App() {
@@ -31,7 +32,8 @@ function App() {
       <a className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-[#0E1218]/90 focus:text-slate-100 focus:px-3 focus:py-2 rounded-md" href="#main">Skip to content</a>
       <Navbar />
       <main id="main">
-        <InteractiveResume />
+        <Hero3D />
+        <SkillJourney />
         <About />
         <Skills />
         <Experience />

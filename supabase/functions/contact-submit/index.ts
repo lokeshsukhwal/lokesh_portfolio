@@ -2,6 +2,10 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const defaultOrigins = [
   "https://lokeshsukhwal.github.io",
+  "https://techlokesh.dev",
+  "https://www.techlokesh.dev",
+  "https://lokesh-portfolio-lokeshsukhwals-projects.vercel.app",
+  "https://lokesh-portfolio-git-main-lokeshsukhwals-projects.vercel.app",
   "http://localhost:3000",
   "http://127.0.0.1:3000",
 ];

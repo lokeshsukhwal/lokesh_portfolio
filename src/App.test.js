@@ -5,7 +5,7 @@ test("renders the portfolio positioning and real resume link", async () => {
   render(<App />);
 
   await screen.findByRole("heading", { name: /Would you ship it/i });
-  expect(screen.getByRole("heading", { name: /I build calm, reliable systems/i })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: /Ship faster\. Sleep better\./i })).toBeInTheDocument();
   expect(screen.getAllByRole("link", { name: /resume/i })[0].getAttribute("href")).toMatch(/\/resume\.pdf$/);
 });
 
