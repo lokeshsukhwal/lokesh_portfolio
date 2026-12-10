@@ -295,3 +295,34 @@ html[data-theme="light"] .journey-pipe-step.is-active .journey-pipe-label { colo
   .stage-shadow, .stage-breathe, .fc-step i, .fc-spark-line, .journey-pipe-step.is-active .journey-pipe-dot i { animation: none !important; }
   .fc-spark-line { stroke-dashoffset: 0; }
 }
+
+/* ---------- Loader (matches hero stage) ---------- */
+.loader3d { background: #07070b; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.loader3d-stage { position: relative; width: 15rem; height: 15.5rem; }
+.loader3d-pedestal { position: absolute; left: 50%; bottom: 0; width: 15rem; aspect-ratio: 1; transform: translate(-50%, 50%) scaleY(.24); }
+.loader3d-char { position: absolute; left: 0; right: 0; bottom: .35rem; margin: 0 auto; height: 14.5rem; width: auto; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 0 1.5px rgba(94,211,224,.55)) drop-shadow(0 18px 18px rgba(0,0,0,.4)); }
+.loader3d-bubble {
+  position: absolute; top: -.5rem; left: 62%; width: max-content; padding: .5rem .8rem; border-radius: 1rem 1rem 1rem .25rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .7rem; font-weight: 600; color: #f4f5f7;
+  background: linear-gradient(135deg, rgba(36,44,70,.95), rgba(20,24,38,.95)); border: 1px solid rgba(167,192,255,.28);
+  box-shadow: 0 14px 30px rgba(0,0,0,.4);
+}
+@media (max-width: 480px) { .loader3d-bubble { left: auto; right: -1.5rem; top: -1.8rem; } }
+.loader3d-pipe { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.loader3d-pipe-line { position: absolute; left: 10%; right: 10%; top: .8rem; height: 2px; background: rgba(255,255,255,.08); }
+.loader3d-pipe-line span { position: absolute; inset: 0; transform-origin: left; background: linear-gradient(90deg, #46b16b, #5ed3e0, #7c9cff); }
+.loader3d-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: .45rem; }
+.loader3d-dot { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; font-size: .6rem; color: #fff; background: #111116; border: 2px solid rgba(255,255,255,.14); transition: all .3s ease; }
+.loader3d-dot i { width: .4rem; height: .4rem; border-radius: 50%; background: rgba(255,255,255,.25); }
+.loader3d-label { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #5c6677; transition: color .3s ease; }
+.loader3d-step.is-done .loader3d-dot { background: #46b16b; border-color: #46b16b; box-shadow: 0 0 12px rgba(70,177,107,.55); }
+.loader3d-step.is-done .loader3d-label { color: #a6b0c0; }
+.loader3d-step.is-active .loader3d-dot { border-color: #5ed3e0; box-shadow: 0 0 0 5px rgba(94,211,224,.15), 0 0 16px rgba(94,211,224,.6); }
+.loader3d-step.is-active .loader3d-dot i { background: #5ed3e0; animation: pipe-pulse 1s ease-in-out infinite; }
+.loader3d-step.is-active .loader3d-label { color: #f4f5f7; }
+html[data-theme="light"] .loader3d { background: #f6f9fe; }
+html[data-theme="light"] .loader3d-bubble { background: #fff; color: #25324a; border-color: rgba(49,90,189,.16); box-shadow: 0 14px 30px rgba(47,65,105,.14); }
+html[data-theme="light"] .loader3d-dot { background: #fff; border-color: rgba(49,90,189,.2); }
+html[data-theme="light"] .loader3d-step.is-active .loader3d-label { color: #162033; }
+html[data-theme="light"] .loader3d-char { filter: drop-shadow(0 18px 18px rgba(30,50,90,.22)); }
+@media (prefers-reduced-motion: reduce) { .loader3d-step.is-active .loader3d-dot i { animation: none; } }

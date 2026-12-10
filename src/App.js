@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Suspense, lazy } from "react";
 import { AnimatePresence } from "framer-motion";
-import Loader from "./components/Loader";
+import Loader, { LOADER_DURATION_MS } from "./components/Loader";
 import Navbar from "./components/Navbar";
 import About from "./components/About";
 import Skills from "./components/Skills";
@@ -16,23 +16,32 @@ const Playground = lazy(() => import('./components/Playground'));
 
 function App() {
   const [loading, setLoading] = useState(true);
+  // Full "deploy" animation on the first visit of a session, a quick one after that.
+  const [loaderDuration] = useState(() => {
+    try {
+      if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return 300;
+      const seen = sessionStorage.getItem("portfolio-loaded") === "1";
+      sessionStorage.setItem("portfolio-loaded", "1");
+      return seen ? 1000 : LOADER_DURATION_MS;
+    } catch (error) {
+      return LOADER_DURATION_MS;
+    }
+  });
 
   useEffect(() => {
     if (!loading) return undefined;
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 820);
-
+    const timer = setTimeout(() => setLoading(false), loaderDuration);
     return () => clearTimeout(timer);
-  }, [loading]);
+  }, [loading, loaderDuration]);
 
   return (
     <div className="app-shell min-h-screen bg-[#0b0b0f] text-slate-100 transition-colors duration-300" aria-busy={loading}>
-      <AnimatePresence>{loading && <Loader />}</AnimatePresence>
+      <AnimatePresence>{loading && <Loader duration={loaderDuration} />}</AnimatePresence>
       <a className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-[#0E1218]/90 focus:text-slate-100 focus:px-3 focus:py-2 rounded-md" href="#main">Skip to content</a>
       <Navbar />
       <main id="main">
-        <Hero3D />
+        {/* Remount when the loader lifts so the hero intro plays in view */}
+        <Hero3D key={loading ? "behind-loader" : "revealed"} />
         <SkillJourney />
         <About />
         <Skills />
