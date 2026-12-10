@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/lokesh_portfolio/static/css/main.87838af9.css",
-    "main.js": "/lokesh_portfolio/static/js/main.4cc2ebf0.js",
+    "main.css": "/lokesh_portfolio/static/css/main.d9c6e27c.css",
+    "main.js": "/lokesh_portfolio/static/js/main.107011da.js",
     "static/js/464.aec7303e.chunk.js": "/lokesh_portfolio/static/js/464.aec7303e.chunk.js",
     "index.html": "/lokesh_portfolio/index.html",
-    "main.87838af9.css.map": "/lokesh_portfolio/static/css/main.87838af9.css.map",
-    "main.4cc2ebf0.js.map": "/lokesh_portfolio/static/js/main.4cc2ebf0.js.map",
+    "main.d9c6e27c.css.map": "/lokesh_portfolio/static/css/main.d9c6e27c.css.map",
+    "main.107011da.js.map": "/lokesh_portfolio/static/js/main.107011da.js.map",
     "464.aec7303e.chunk.js.map": "/lokesh_portfolio/static/js/464.aec7303e.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.87838af9.css",
-    "static/js/main.4cc2ebf0.js"
+    "static/css/main.d9c6e27c.css",
+    "static/js/main.107011da.js"
   ]
 }
