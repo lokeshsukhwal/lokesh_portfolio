@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useReducedMotion } from "framer-motion";
 import { FaCheck } from "react-icons/fa";
-import { POSES } from "./Character3D";
 import "./hero3d.css";
 
-// The loader "deploys" the portfolio: stages turn green while the character rises onto his platform.
+// The loader "deploys" the portfolio: the progress bar inside the illustration fills while pipeline stages turn green.
+const ART = `${process.env.PUBLIC_URL}/character/lokesh-loader.webp`;
 const stages = ["plan", "provision", "build", "ship", "live"];
 const messages = [
   "provisioning infrastructure…",
@@ -20,6 +20,7 @@ export default function Loader({ duration = LOADER_DURATION_MS }) {
   const reduce = useReducedMotion();
   const percentRef = useRef(null);
   const lineRef = useRef(null);
+  const fillRef = useRef(null);
   // Only the stage index lives in React state; the per-frame numbers are written straight to the DOM.
   const [done, setDone] = useState(reduce ? stages.length : 0);
 
@@ -29,8 +30,9 @@ export default function Loader({ duration = LOADER_DURATION_MS }) {
       duration: (duration - 250) / 1000,
       ease: [0.45, 0.05, 0.25, 1],
       onUpdate: (v) => {
-        if (percentRef.current) percentRef.current.textContent = String(Math.round(v)).padStart(3, "0");
+        if (percentRef.current) percentRef.current.textContent = String(Math.round(v));
         if (lineRef.current) lineRef.current.style.transform = `scaleX(${v / 100})`;
+        if (fillRef.current) fillRef.current.style.width = `${v}%`;
         const next = Math.min(stages.length, Math.floor((v / 100) * stages.length + 0.0001));
         setDone((prev) => (prev === next ? prev : next));
       },
@@ -52,46 +54,33 @@ export default function Loader({ duration = LOADER_DURATION_MS }) {
     >
       <div aria-hidden="true" className="loader-grid absolute inset-0" />
 
-      <div className="relative flex w-[min(90vw,26rem)] flex-col items-center">
-        {/* Character on his platform */}
-        <div aria-hidden="true" className="loader3d-stage">
-          <div className="loader3d-pedestal">
-            <span className="ped-ring ped-outer" />
-            <span className="ped-ring ped-spin" />
-            <span className="ped-ring ped-spin-rev" />
-            <span className="ped-core" />
+      <div className="relative flex w-[min(92vw,40rem)] flex-col items-center">
+        {/* Illustration; its progress bar is live (the drawn 85% bar was removed from the image) */}
+        <motion.div
+          className="loader3d-art"
+          initial={reduce ? false : { opacity: 0, y: 30, scale: 0.96, filter: "blur(10px)" }}
+          animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+          transition={{ delay: 0.1, duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+        >
+          <img src={ART} alt="" aria-hidden="true" draggable={false} width="1589" height="990" />
+          <div aria-hidden="true" className="loader3d-bar">
+            <span className="loader3d-bar-track"><span ref={fillRef} className="loader3d-bar-fill" style={{ width: reduce ? "100%" : "0%" }} /></span>
+            <span className="loader3d-bar-pct"><span ref={percentRef}>{reduce ? "100" : "0"}</span>%</span>
           </div>
-          <motion.img
-            src={POSES.wave.src}
-            alt=""
-            draggable={false}
-            className="loader3d-char"
-            initial={reduce ? false : { opacity: 0, y: 40, scale: 0.92, filter: "blur(10px)" }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-            transition={{ delay: 0.15, duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
-          />
-          <motion.div
-            className="loader3d-bubble"
-            initial={reduce ? false : { opacity: 0, scale: 0.6, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ delay: 0.7, type: "spring", stiffness: 320, damping: 20 }}
-          >
-            Deploying my portfolio… ☕
-          </motion.div>
-        </div>
+        </motion.div>
 
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25, duration: 0.5 }}
-          className="mt-7 text-center"
+          className="mt-5 text-center"
         >
           <p className="font-exo2 text-3xl font-extrabold tracking-[-.03em] text-white">Lokesh<span className="hero3d-grad">.</span></p>
           <p className="mt-1 font-mono text-[10px] uppercase tracking-[.28em] text-slate-500">DevOps &amp; Cloud Engineer</p>
         </motion.div>
 
         {/* Pipeline */}
-        <div className="loader3d-pipe mt-8 w-full">
+        <div className="loader3d-pipe mt-7 w-full max-w-[26rem]">
           <div aria-hidden="true" className="loader3d-pipe-line"><span ref={lineRef} style={{ transform: `scaleX(${reduce ? 1 : 0})` }} /></div>
           {stages.map((stage, i) => {
             const state = i < done ? "done" : i === done ? "active" : "todo";
@@ -104,10 +93,7 @@ export default function Loader({ duration = LOADER_DURATION_MS }) {
           })}
         </div>
 
-        <div className="mt-6 flex w-full items-center justify-between font-mono text-[11px]">
-          <span className="text-slate-400"><span className="text-emerald-300">$</span> {message}</span>
-          <span className="text-slate-300"><span ref={percentRef}>{reduce ? "100" : "000"}</span>%</span>
-        </div>
+        <p className="mt-5 font-mono text-[11px] text-slate-400"><span className="text-emerald-300">$</span> {message}</p>
       </div>
       <span className="sr-only">Portfolio ready</span>
     </motion.div>

@@ -10,30 +10,19 @@ const chapters = [
   {
     id: "plan",
     stage: "Plan",
-    pose: "think",
+    pose: "clouds",
     accent: "#FF9900",
     bubble: "Design for the failure first.",
-    title: "Architect clouds that fail gracefully.",
-    body: "Landing zones, networking and IAM across AWS, Azure and GCP: designed so the next outage is a non-event, and the bill doesn't surprise anyone.",
-    tools: ["AWS", "Azure", "Google Cloud"],
-    practices: ["Multi-cloud foundations", "VPC / VNet design", "Least-privilege IAM"],
-  },
-  {
-    id: "provision",
-    stage: "Provision",
-    pose: "laptop",
-    accent: "#844FBA",
-    bubble: "terraform plan → no surprises",
-    title: "Infrastructure as code. Every time.",
-    body: "Reusable Terraform modules and Ansible playbooks turn environments into reviewed, versioned pull requests. No snowflake servers, no click-ops.",
-    tools: ["Terraform", "Ansible", "Bash"],
-    practices: ["Reusable modules", "Remote state & locking", "Config automation"],
+    title: "Architect clouds, then write them as code.",
+    body: "Landing zones, networking and IAM across AWS, Azure and GCP, provisioned with reusable Terraform modules and Ansible so every environment is a reviewed pull request, not click-ops.",
+    tools: ["AWS", "Azure", "Google Cloud", "Terraform", "Ansible"],
+    practices: ["Multi-cloud foundations", "Infrastructure as code", "Least-privilege IAM"],
   },
   {
     id: "build",
     stage: "Build",
-    pose: "laptop",
-    accent: "#326CE5",
+    pose: "containers",
+    accent: "#2496ED",
     bubble: "12/12 pods Running ✓",
     title: "Containers that run the same everywhere.",
     body: "Lean Docker images, Kubernetes workloads and Helm charts with sensible defaults for autoscaling, probes and resource limits.",
@@ -43,39 +32,61 @@ const chapters = [
   {
     id: "ship",
     stage: "Ship",
-    pose: "wave",
+    pose: "rocket",
     accent: "#2088FF",
     bubble: "Merged → live in minutes 🚀",
     title: "Pipelines that make releases boring.",
-    body: "CI/CD with GitHub Actions, Jenkins and GitLab CI: tests, security scans and progressive rollouts, so shipping on a Friday is just another deploy.",
+    body: "CI/CD with GitHub Actions, Jenkins and GitLab CI: tests, quality gates and progressive rollouts, so shipping on a Friday is just another deploy.",
     tools: ["GitHub Actions", "Jenkins", "GitLab CI"],
-    practices: ["Automated quality gates", "Image & dependency scanning", "Safe rollouts & rollbacks"],
+    practices: ["Automated quality gates", "Progressive rollouts", "One-click rollbacks"],
   },
   {
-    id: "observe",
-    stage: "Observe",
-    pose: "think",
+    id: "secure",
+    stage: "Secure",
+    pose: "shield",
+    accent: "#46B16B",
+    bubble: "Locked down by default 🔒",
+    title: "Security built into the pipeline.",
+    body: "Hardened Linux hosts, secrets kept out of code, image and dependency scanning in CI, and TLS everywhere, so security is a default rather than a final checklist.",
+    tools: ["Linux", "Ubuntu", "Bash"],
+    practices: ["Secrets management", "Image & dependency scanning", "Hardened hosts & TLS"],
+  },
+  {
+    id: "respond",
+    stage: "Respond",
+    pose: "incident",
     accent: "#E6522C",
-    bubble: "Alert on symptoms, not noise.",
+    bubble: "Detect → resolve → prevent.",
     title: "See problems before users do.",
-    body: "Prometheus metrics, Grafana dashboards and centralised ELK logging, wired into alerts that are actionable rather than noisy.",
+    body: "Prometheus metrics, Grafana dashboards and centralised ELK logging, wired into actionable alerts. When something breaks: detect, investigate, resolve, then prevent it from happening again.",
     tools: ["Prometheus", "Grafana", "ELK Stack"],
-    practices: ["SLO-driven dashboards", "Actionable alerting", "Centralised logging"],
+    practices: ["SLO-driven dashboards", "Actionable alerting", "Blameless postmortems"],
+  },
+  {
+    id: "optimize",
+    stage: "Optimize",
+    pose: "cost",
+    accent: "#FEC514",
+    bubble: "Same uptime, smaller bill 💸",
+    title: "Cloud bills that make sense.",
+    body: "Right-sized instances, autoscaling and cleanup automation keep performance high and spend predictable, with cost treated as a metric next to latency and errors.",
+    tools: ["AWS", "Kubernetes", "Python"],
+    practices: ["Right-sizing & autoscaling", "Cost visibility & tagging", "Idle resource cleanup"],
   },
   {
     id: "repeat",
     stage: "Repeat",
-    pose: "wave",
+    pose: "zen",
     accent: "#5ED3E0",
     bubble: "Quiet on-call. Coffee's still hot ☕",
     title: "Automate it, document it, improve it.",
-    body: "Linux, Python and Git glue it all together. Every incident becomes a runbook and every manual step becomes a script.",
+    body: "Linux, Python and Git glue it all together. Every incident becomes a runbook and every manual step becomes a script, so the next cycle runs smoother than the last.",
     tools: ["Linux", "Python", "Git"],
-    practices: ["Operational scripting", "Runbooks & postmortems", "Continuous improvement"],
+    practices: ["Operational scripting", "Runbooks & documentation", "Continuous improvement"],
   },
 ];
 
-const PER_CHAPTER_VH = 70;
+const PER_CHAPTER_VH = 60;
 
 export default function SkillJourney() {
   const ref = useRef(null);
@@ -123,7 +134,7 @@ export default function SkillJourney() {
             exit={{ opacity: 0, y: -40 }}
             transition={{ duration: 0.5 }}
           >
-            0{active + 1}
+            {String(active + 1).padStart(2, "0")}
           </motion.div>
         </AnimatePresence>
 
@@ -150,7 +161,7 @@ export default function SkillJourney() {
                   exit={{ opacity: 0, y: -18, filter: "blur(6px)" }}
                   transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
                 >
-                  <span className="journey-pill"><i /> Stage 0{active + 1} · {ch.stage}</span>
+                  <span className="journey-pill"><i /> Stage {String(active + 1).padStart(2, "0")} · {ch.stage}</span>
                   <h3 className="mt-4 font-exo2 text-3xl font-bold leading-tight tracking-[-.03em] text-white sm:text-4xl xl:text-5xl">{ch.title}</h3>
                   <p className="mt-4 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">{ch.body}</p>
                   <ul className="mt-5 hidden gap-2.5 sm:grid">
@@ -168,7 +179,7 @@ export default function SkillJourney() {
             </div>
           </div>
 
-          <nav aria-label="Pipeline stages" className="journey-pipe">
+          <nav aria-label="Pipeline stages" className="journey-pipe" style={{ "--steps": chapters.length }}>
             <div aria-hidden="true" className="journey-pipe-line"><motion.span style={{ scaleX: scrollYProgress }} /></div>
             {chapters.map((c, i) => {
               const state = i < active ? "done" : i === active ? "active" : "todo";

@@ -2,20 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useReducedMotion } from "framer-motion";
 import { FaArrowDown, FaArrowRight, FaDownload, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { resumeUrl } from "../config";
-import CharacterStage, { FloatingCard, usePreloadPoses } from "./Character3D";
+import CharacterStage, { usePreloadPoses } from "./Character3D";
 import { brandIcons, TechIcon } from "./techIcons";
 import "./hero3d.css";
 
 // The character "acts out" a short loop. Hover makes him wave, click skips ahead.
 const sequence = [
-  { pose: "wave", bubble: "Hey, I'm Lokesh 👋" },
-  { pose: "laptop", bubble: "terraform apply → 0 drift ✓" },
-  { pose: "think", bubble: "How will this fail at 3 AM?" },
-  { pose: "laptop", bubble: "Pipeline green. Shipping 🚀" },
+  { pose: "mascot", bubble: "Hey, I'm Lokesh 👋" },
+  { pose: "clouds", bubble: "AWS · Azure · GCP ☁️" },
+  { pose: "containers", bubble: "Shipping containers 🐳" },
+  { pose: "shield", bubble: "Secure by default 🔒" },
 ];
 
 const roles = ["Kubernetes clusters", "Terraform modules", "CI/CD pipelines", "multi-cloud landing zones", "observability stacks"];
-const heroOrbit = ["AWS", "Kubernetes", "Terraform", "Docker", "Azure", "GitHub Actions", "Google Cloud", "Prometheus", "Ansible", "Grafana"];
 const stats = [
   { value: 4, suffix: "+", label: "years in engineering" },
   { value: 3, label: "clouds · AWS, Azure, GCP" },
@@ -136,7 +135,7 @@ export default function Hero3D() {
     el.style.setProperty("--my", `${event.clientY - rect.top}px`);
   };
 
-  const scene = hovered ? { pose: "wave", bubble: "Oh hey! Click me 👆" } : sequence[step];
+  const scene = hovered ? { pose: "mascot", bubble: "Oh hey! Click me 👆" } : sequence[step];
 
   return (
     <section id="home" ref={sectionRef} onPointerMove={onPointerMove} className="hero3d">
@@ -148,13 +147,13 @@ export default function Hero3D() {
       <div aria-hidden="true" className="hero3d-spotlight" />
       <div aria-hidden="true" className="hero3d-noise" />
 
-      <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-7xl items-center gap-4 px-5 pb-28 pt-28 sm:px-8 lg:grid-cols-[1.02fr_.98fr] lg:px-10 lg:pb-24">
-        <div className="max-w-2xl">
+      <div className="hero3d-grid relative z-10 mx-auto grid min-h-[100svh] items-center gap-4 px-5 sm:px-8 lg:grid-cols-[1.02fr_.98fr] lg:px-10">
+        <div className="hero3d-copy max-w-2xl">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="availability mb-7 inline-flex items-center gap-3 rounded-full px-4 py-2 text-sm font-medium"
+            className="availability hero3d-sp-pill inline-flex items-center gap-3 rounded-full px-4 py-2 text-sm font-medium"
           >
             <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" /></span>
             Available for DevOps &amp; Cloud roles
@@ -165,15 +164,15 @@ export default function Hero3D() {
           </motion.p>
 
           <h1 className="hero3d-title text-white" aria-label="Ship faster. Sleep better.">
-            <span aria-hidden="true" className="block"><Words text="Ship faster." delay={0.2} /></span>
-            <span aria-hidden="true" className="block"><Words text="Sleep better." delay={0.45} className="hero3d-grad" /></span>
+            <span aria-hidden="true" className="block whitespace-nowrap"><Words text="Ship faster." delay={0.2} /></span>
+            <span aria-hidden="true" className="block whitespace-nowrap"><Words text="Sleep better." delay={0.45} className="hero3d-grad" /></span>
           </h1>
 
-          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.7 }} className="mt-7 max-w-xl text-lg leading-8 text-slate-300">
+          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.7 }} className="hero3d-lede hero3d-sp-lede max-w-xl text-slate-300">
             I’m <strong className="font-semibold text-white">Lokesh Sukhwal</strong>. I design cloud platforms on AWS, Azure and GCP, automate everything from commit to production, and make systems observable, so teams spend less time firefighting and more time shipping.
           </motion.p>
 
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="mt-6 flex items-center gap-2 font-mono text-xs text-slate-400 sm:gap-3 sm:text-sm">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="hero3d-sp-role flex items-center gap-2 font-mono text-xs text-slate-400 sm:gap-3 sm:text-sm">
             <span className="text-emerald-300">$</span> <span className="whitespace-nowrap">now automating</span>
             <span className="relative inline-flex h-6 min-w-[13rem] flex-1 items-center overflow-hidden whitespace-nowrap sm:min-w-[15rem]">
               <AnimatePresence mode="wait">
@@ -191,7 +190,7 @@ export default function Hero3D() {
             </span>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.6 }} className="mt-9 flex flex-wrap gap-3">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.6 }} className="hero3d-sp-cta flex flex-wrap gap-3">
             <a href="#journey" className="hero3d-btn-primary group">
               Follow my pipeline <FaArrowRight className="transition-transform group-hover:translate-x-1" />
             </a>
@@ -200,18 +199,18 @@ export default function Hero3D() {
             </a>
           </motion.div>
 
-          <motion.dl initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.25, duration: 0.6 }} className="mt-10 grid max-w-xl grid-cols-3 gap-2.5 sm:gap-3">
+          <motion.dl initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.25, duration: 0.6 }} className="hero3d-sp-stats grid max-w-xl grid-cols-3 gap-2.5 sm:gap-3">
             {stats.map((stat) => (
               <div key={stat.label} className="hero3d-stat flex flex-col-reverse">
                 <dt className="mt-1 text-[11px] leading-4 text-slate-400 sm:text-xs">{stat.label}</dt>
-                <dd className="font-exo2 text-2xl font-bold text-white sm:text-3xl">
+                <dd className="hero3d-stat-value font-exo2 font-bold text-white">
                   {stat.text || <CountUp value={stat.value} suffix={stat.suffix} />}
                 </dd>
               </div>
             ))}
           </motion.dl>
 
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }} className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-slate-400">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }} className="hero3d-sp-social flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-slate-400">
             <span className="font-medium text-slate-300">Find me on</span>
             <a aria-label="LinkedIn" href="https://www.linkedin.com/in/lokesh-sukhwal/" target="_blank" rel="noreferrer" className="social-link"><FaLinkedinIn className="text-[#0A66C2]" /> LinkedIn</a>
             <a aria-label="GitHub" href="https://github.com/lokeshsukhwal" target="_blank" rel="noreferrer" className="social-link"><FaGithub className="brand-github" /> GitHub</a>
@@ -227,41 +226,12 @@ export default function Hero3D() {
           <CharacterStage
             pose={scene.pose}
             bubble={scene.bubble}
-            orbit={heroOrbit}
             orbitKey="hero"
             orbitRadius={0.47}
             onCharacterClick={() => { setHovered(false); setStep((s) => (s + 1) % sequence.length); }}
             onCharacterEnter={() => setHovered(true)}
             onCharacterLeave={() => setHovered(false)}
-          >
-            <FloatingCard className="fc-pods" z={170} delay={1.2} drift={10}>
-              <div className="fc-head"><span className="fc-dot" /> kubectl get pods</div>
-              {["api-gateway", "payments-svc", "worker-queue"].map((pod) => (
-                <div key={pod} className="fc-row"><span>{pod}</span><b>Running</b></div>
-              ))}
-            </FloatingCard>
-            <FloatingCard className="fc-pipe" z={220} delay={1.5} drift={14}>
-              <div className="fc-head"><span className="fc-dot" /> main · pipeline</div>
-              <div className="fc-steps">
-                {["build", "test", "scan", "deploy"].map((s, i) => (
-                  <span key={s} className="fc-step" style={{ animationDelay: `${i * 0.6}s` }}><i />{s}</span>
-                ))}
-              </div>
-            </FloatingCard>
-            <FloatingCard className="fc-metric" z={190} delay={1.8} drift={8}>
-              <div className="fc-head"><span className="fc-dot" /> p95 latency · healthy</div>
-              <svg viewBox="0 0 160 40" className="fc-spark" aria-hidden="true">
-                <defs>
-                  <linearGradient id="sparkFill" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0%" stopColor="#5ED3E0" stopOpacity=".45" />
-                    <stop offset="100%" stopColor="#5ED3E0" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <path d="M0 30 L16 26 L32 28 L48 18 L64 22 L80 12 L96 16 L112 9 L128 14 L144 6 L160 10 L160 40 L0 40 Z" fill="url(#sparkFill)" />
-                <path className="fc-spark-line" d="M0 30 L16 26 L32 28 L48 18 L64 22 L80 12 L96 16 L112 9 L128 14 L144 6 L160 10" fill="none" stroke="#5ED3E0" strokeWidth="2" />
-              </svg>
-            </FloatingCard>
-          </CharacterStage>
+          />
         </motion.div>
       </div>
 

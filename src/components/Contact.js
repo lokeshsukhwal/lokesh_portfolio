@@ -66,6 +66,19 @@ export default function Contact() {
           <div>
             <p className="text-xs font-bold uppercase tracking-[.3em] text-orange-300">Contact / Start a conversation</p>
             <h2 className="mt-4 max-w-xl font-exo2 text-4xl font-semibold leading-tight tracking-[-.035em] text-white sm:text-5xl">Have a role where reliability matters?</h2>
+            <motion.img
+              src={`${process.env.PUBLIC_URL}/character/lokesh-team.webp`}
+              alt="Illustrated Lokesh giving a thumbs up on a video call with his team"
+              loading="lazy"
+              decoding="async"
+              width="1511"
+              height="1000"
+              className="contact-art"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: .3 }}
+              transition={{ duration: .7, ease: [0.2, 0.8, 0.2, 1] }}
+            />
           </div>
           <div className="max-w-2xl lg:justify-self-end">
             <p className="text-lg leading-8 text-slate-300">I’m looking for DevOps, cloud, and platform engineering opportunities where I can contribute, learn from experienced engineers, and help make delivery more dependable.</p>

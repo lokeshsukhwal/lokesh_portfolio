@@ -49,6 +49,11 @@ export default function About() {
               <a href="#projects" className="group inline-flex items-center gap-3 rounded-full bg-blue-400 px-5 py-3 font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-blue-300">View my work <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" /></a>
               <a href={resumeUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.035] px-5 py-3 font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[.07]"><FaDownload /> Resume</a>
             </div>
+
+            <figure className="about-scene">
+              <img src={`${process.env.PUBLIC_URL}/character/lokesh-monitoring.webp`} alt="Illustrated Lokesh relaxing in front of healthy Grafana and Prometheus dashboards" loading="lazy" decoding="async" width="1536" height="1024" />
+              <figcaption><span className="text-emerald-300">●</span> all dashboards green</figcaption>
+            </figure>
           </motion.div>
 
           <div>

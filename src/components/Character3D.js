@@ -5,10 +5,16 @@ import { TechIcon } from "./techIcons";
 const base = `${process.env.PUBLIC_URL}/character/`;
 
 // Each pose is a "keyframe" of the character. Motion between them is done in code.
+// busy: the artwork already shows tool logos, so the orbiting chips are hidden for that pose.
 export const POSES = {
-  wave: { src: `${base}lokesh-wave.webp`, alt: "Illustrated Lokesh waving hello with a coffee mug" },
-  laptop: { src: `${base}lokesh-laptop.webp`, alt: "Illustrated Lokesh working on a laptop" },
-  think: { src: `${base}lokesh-think.webp`, alt: "Illustrated Lokesh thinking through a problem" },
+  mascot: { busy: true, src: `${base}lokesh-mascot.webp`, alt: "Illustrated Lokesh giving a thumbs up on a Build, Deploy, Scale box, surrounded by DevOps tools" },
+  clouds: { busy: true, src: `${base}lokesh-clouds.webp`, alt: "Illustrated Lokesh working on a laptop while sitting on a cloud, with AWS, Azure and Google Cloud above him" },
+  containers: { src: `${base}lokesh-containers.webp`, alt: "Illustrated Lokesh pointing at a stack of Docker containers" },
+  shield: { src: `${base}lokesh-shield.webp`, alt: "Illustrated Lokesh holding a security shield in front of a server rack" },
+  incident: { busy: true, src: `${base}lokesh-incident.webp`, alt: "Illustrated Lokesh on a headset working an incident: detect, investigate, resolve, prevent" },
+  cost: { busy: true, src: `${base}lokesh-cost.webp`, alt: "Illustrated Lokesh giving a thumbs up next to a falling cloud-cost chart and a piggy bank" },
+  rocket: { busy: true, src: `${base}lokesh-rocket.webp`, alt: "Illustrated Lokesh riding a CI/CD rocket with his fist in the air" },
+  zen: { busy: true, src: `${base}lokesh-zen.webp`, alt: "Illustrated Lokesh meditating inside an automate, optimize, improve, repeat cycle" },
 };
 
 export function usePreloadPoses() {
@@ -20,6 +26,7 @@ export function usePreloadPoses() {
   }, []);
 }
 
+const NO_ORBIT = [];
 const SHADOW = "drop-shadow(0 0 1.5px rgba(94,211,224,.55)) drop-shadow(0 28px 28px rgba(0,0,0,.38))";
 
 /* Tools orbiting the character on a tilted 3D ring. Items behind the character are pushed
@@ -115,7 +122,7 @@ export function FloatingCard({ children, className = "", z = 80, delay = 0, drif
 }
 
 export default function CharacterStage({
-  pose = "wave",
+  pose = "mascot",
   bubble,
   orbit = [],
   orbitKey = "orbit",
@@ -131,7 +138,8 @@ export default function CharacterStage({
   const reduce = useReducedMotion();
   const rotateX = useSpring(0, { stiffness: 70, damping: 18 });
   const rotateY = useSpring(0, { stiffness: 70, damping: 18 });
-  const current = POSES[pose] || POSES.wave;
+  const current = POSES[pose] || POSES.mascot;
+  const orbitItems = current.busy ? NO_ORBIT : orbit;
 
   useEffect(() => {
     if (reduce) return undefined;
@@ -157,7 +165,7 @@ export default function CharacterStage({
           <span className="ped-core" />
         </div>
 
-        <Orbit key={orbitKey} items={orbit} labels={orbitLabels} paused={reduce} radiusFactor={orbitRadius} />
+        <Orbit key={orbitKey} items={orbitItems} labels={orbitLabels} paused={reduce} radiusFactor={orbitRadius} />
 
         <div className="stage-character">
           <div aria-hidden="true" className="stage-shadow" />
