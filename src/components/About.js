@@ -52,7 +52,6 @@ export default function About() {
 
             <figure className="about-scene">
               <img src={`${process.env.PUBLIC_URL}/character/lokesh-monitoring.webp`} alt="Illustrated Lokesh relaxing in front of healthy Grafana and Prometheus dashboards" loading="lazy" decoding="async" width="1536" height="1024" />
-              <figcaption><span className="text-emerald-300">●</span> all dashboards green</figcaption>
             </figure>
           </motion.div>
 

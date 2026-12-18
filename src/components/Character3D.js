@@ -6,6 +6,7 @@ const base = `${process.env.PUBLIC_URL}/character/`;
 
 // Each pose is a "keyframe" of the character. Motion between them is done in code.
 // busy: the artwork already shows tool logos, so the orbiting chips are hidden for that pose.
+// card: the original artwork (painted for a dark background), shown in light mode as a framed dark "screen" card.
 export const POSES = {
   mascot: { busy: true, src: `${base}lokesh-mascot.webp`, alt: "Illustrated Lokesh giving a thumbs up on a Build, Deploy, Scale box, surrounded by DevOps tools" },
   clouds: { busy: true, src: `${base}lokesh-clouds.webp`, alt: "Illustrated Lokesh working on a laptop while sitting on a cloud, with AWS, Azure and Google Cloud above him" },
@@ -19,9 +20,11 @@ export const POSES = {
 
 export function usePreloadPoses() {
   useEffect(() => {
-    Object.values(POSES).forEach(({ src }) => {
-      const img = new Image();
-      img.src = src;
+    Object.values(POSES).forEach(({ src, card }) => {
+      [src, card].filter(Boolean).forEach((url) => {
+        const img = new Image();
+        img.src = url;
+      });
     });
   }, []);
 }
@@ -182,17 +185,22 @@ export default function CharacterStage({
           >
             <div className="stage-breathe">
               <AnimatePresence initial={false}>
-                <motion.img
-                  key={pose}
-                  src={current.src}
-                  alt={current.alt}
-                  draggable={false}
-                  className="stage-img"
-                  initial={{ opacity: 0, x: "-50%", y: 22, scale: 0.95, rotate: -1.5, filter: `blur(8px) ${SHADOW}` }}
-                  animate={{ opacity: 1, x: "-50%", y: 0, scale: 1, rotate: 0, filter: `blur(0px) ${SHADOW}` }}
-                  exit={{ opacity: 0, x: "-50%", y: -8, scale: 1.02, rotate: 1, filter: `blur(6px) ${SHADOW}` }}
-                  transition={{ duration: reduce ? 0 : 0.55, ease: [0.2, 0.8, 0.2, 1] }}
-                />
+                {[
+                  { key: pose, src: current.src, cls: current.card ? "stage-img stage-cutout has-card" : "stage-img" },
+                  ...(current.card ? [{ key: `${pose}-card`, src: current.card, cls: "stage-img stage-card" }] : []),
+                ].map((img) => (
+                  <motion.img
+                    key={img.key}
+                    src={img.src}
+                    alt={current.alt}
+                    draggable={false}
+                    className={img.cls}
+                    initial={{ opacity: 0, x: "-50%", y: 22, scale: 0.95, rotate: -1.5, filter: `blur(8px) ${SHADOW}` }}
+                    animate={{ opacity: 1, x: "-50%", y: 0, scale: 1, rotate: 0, filter: `blur(0px) ${SHADOW}` }}
+                    exit={{ opacity: 0, x: "-50%", y: -8, scale: 1.02, rotate: 1, filter: `blur(6px) ${SHADOW}` }}
+                    transition={{ duration: reduce ? 0 : 0.55, ease: [0.2, 0.8, 0.2, 1] }}
+                  />
+                ))}
               </AnimatePresence>
             </div>
           </motion.button>
